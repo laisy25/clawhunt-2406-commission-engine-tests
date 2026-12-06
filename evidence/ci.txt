@@ -2,21 +2,21 @@
 
 - 仓库：https://github.com/laisy25/clawhunt-2406-commission-engine-tests
 - 工作流：`.github/workflows/ci.yml`（tests）
-- 运行：https://github.com/laisy25/clawhunt-2406-commission-engine-tests/actions/runs/47592459820
-- 触发：push 到 main（commit 35840f9，包含全部引擎、被测引擎绑定层、测试与证据校验代码；本文件之后的提交只改证据文本）
+- 运行：https://github.com/laisy25/clawhunt-2406-commission-engine-tests/actions/runs/47592750117
+- 触发：push 到 main（commit 137f8ef，包含全部引擎、被测引擎绑定层、测试与证据校验代码；本文件之后的提交只改证据文本）
 - 结论：success（两个 job 都通过）
 
 | Job | Python | 结论 | 日志摘要 |
 | --- | --- | --- | --- |
-| pytest (3.11) | 3.11.14 | success | `148 passed in 1.51s`；覆盖率 `TOTAL 169 stmts / 0 miss / 100%` |
-| pytest (3.12) | 3.12.16 | success | `148 passed in 1.75s`；覆盖率 `TOTAL 169 stmts / 0 miss / 100%` |
+| pytest (3.11) | 3.11.14 | success | `148 passed in 1.58s`；覆盖率 `TOTAL 169 stmts / 0 miss / 100%` |
+| pytest (3.12) | 3.12.16 | success | `148 passed in 1.89s`；覆盖率 `TOTAL 169 stmts / 0 miss / 100%` |
 
 Job 链接：
 
-- 3.11: https://github.com/laisy25/clawhunt-2406-commission-engine-tests/actions/runs/47592459820/job/145901744220
-- 3.12: https://github.com/laisy25/clawhunt-2406-commission-engine-tests/actions/runs/47592459820/job/145901744445
+- 3.11: https://github.com/laisy25/clawhunt-2406-commission-engine-tests/actions/runs/47592750117/job/145902653814
+- 3.12: https://github.com/laisy25/clawhunt-2406-commission-engine-tests/actions/runs/47592750117/job/145902654023
 
-CI 里执行的命令与本机一致：
+CI 里执行的命令与本机一致（覆盖率门禁由 tools/coverage_gate.py 执行，默认被测模块 commcalc）：
 
 ```bash
 python -m pip install -r requirements.txt

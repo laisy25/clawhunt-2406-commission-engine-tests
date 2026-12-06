@@ -31,10 +31,8 @@ jobs:
 
       - name: Coverage gate (engine line coverage >= 95%)
         run: |
-          python -m coverage run --branch --source=commcalc -m pytest
+          python tools/coverage_gate.py
           python -m coverage report -m --fail-under=95
-          python -m coverage xml -o coverage.xml
-          python -m coverage html -d coverage-html
 
       - name: Upload coverage artifacts
         if: always()

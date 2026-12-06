@@ -25,6 +25,7 @@ tests/cases.py              用例矩阵：唯一事实来源
 tests/support.py            用例执行与断言（区分计算/分配/异常）
 tests/test_*.py             6 组边界用例 + 属性测试 + 底层单元测试 + 清单与证据一致性校验
 tools/gen_catalog.py        由矩阵生成测试清单
+tools/coverage_gate.py      覆盖率门禁：默认测 commcalc，SUT_MODULE 可切到客户引擎
 tools/coverage_png.py       把真实 coverage 输出渲染成表格图
 tools/make_evidence.py      生成 evidence/tests.txt 与 coverage 报告
 docs/test-catalog.md        测试清单（生成物，勿手改）
@@ -42,7 +43,14 @@ python -m pip install -r requirements.txt
 # 全部用例（79 条参数化 + 4 条属性测试 + 单元/清单/证据校验）
 python -m pytest
 
-# 覆盖率（引擎模块行覆盖率 ≥95% 才通过）
+# 覆盖率门禁（被测引擎模块行覆盖率 ≥95% 才通过；默认测 commcalc）
+python tools/coverage_gate.py
+
+# 换成客户引擎后，同一条命令复跑门禁，门槛仍是 95%
+# PowerShell: $env:SUT_MODULE="client_commission"; python tools/coverage_gate.py
+SUT_MODULE=client_commission python tools/coverage_gate.py
+
+# 等价的原始命令（报告与 HTML 都在 evidence/coverage/ 下）
 python -m coverage run --branch --source=commcalc -m pytest
 python -m coverage report -m --fail-under=95
 python -m coverage html -d evidence/coverage/html

@@ -22,12 +22,16 @@
 commcalc/engine.py          被测引擎（167 行语句，行覆盖率 100%）
 tests/cases.py              用例矩阵：唯一事实来源
 tests/support.py            用例执行与断言（区分计算/分配/异常）
-tests/test_*.py             6 组边界用例 + 属性测试 + 底层单元测试 + 清单一致性
+tests/test_*.py             6 组边界用例 + 属性测试 + 底层单元测试 + 清单与证据一致性校验
 tools/gen_catalog.py        由矩阵生成测试清单
 tools/coverage_png.py       把真实 coverage 输出渲染成表格图
+tools/make_evidence.py      生成 evidence/tests.txt 与 coverage 报告
 docs/test-catalog.md        测试清单（生成物，勿手改）
 .github/workflows/ci.yml    GitHub Actions：3.11 / 3.12 双版本跑测 + 覆盖率卡口
 ```
+
+`tests/test_catalog.py` 与 `tests/test_evidence.py` 是交付物自检：清单过期、证据里的覆盖率不足 95%、
+CI 记录链接缺失，都会让测试直接失败。
 
 ## 运行与测试
 
@@ -43,11 +47,10 @@ python -m coverage report -m --fail-under=95
 python -m coverage html -d evidence/coverage/html
 ```
 
-本机实测（Python 3.14 / pytest 9.2.0 / hypothesis 6.170.28）：
+本机实测（Python 3.14 / pytest 9.2.0 / hypothesis 6.170.28）：全部通过（146 项，0 失败），
+原始输出见 `evidence/tests.txt`；覆盖率如下：
 
 ```
-143 passed in 1.27s
-
 Name                   Stmts   Miss Branch BrPart  Cover   Missing
 ------------------------------------------------------------------
 commcalc\__init__.py       2      0      0      0   100%

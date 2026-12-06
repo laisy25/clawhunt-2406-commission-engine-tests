@@ -6,49 +6,51 @@
 # exit code: 0
 ============================= test session starts =============================
 platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0
-Using --randomly-seed=253657088
+Using --randomly-seed=4003936949
 rootdir: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2406
 configfile: pytest.ini
 testpaths: tests
 plugins: anyio-4.15.1, hypothesis-6.170.28, asyncio-1.5.0, cov-7.1.0, randomly-5.1.0, rerunfailures-16.7, xdist-3.8.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collected 143 items
+collected 146 items
 
 tests\test_catalog.py ...                                                [  2%]
-tests\test_engine_units.py .................................             [ 25%]
-tests\test_properties.py ....                                            [ 27%]
-tests\test_discount.py .................                                 [ 39%]
-tests\test_edge.py ..........................                            [ 58%]
-tests\test_tier_boundary.py ...............                              [ 68%]
-tests\test_cap.py ............                                           [ 76%]
-tests\test_allocation.py ..................                              [ 89%]
-tests\test_rounding.py ...............                                   [100%]
+tests\test_tier_boundary.py ...............                              [ 12%]
+tests\test_allocation.py ..................                              [ 24%]
+tests\test_discount.py .................                                 [ 36%]
+tests\test_engine_units.py .................................             [ 58%]
+tests\test_edge.py ..........................                            [ 76%]
+tests\test_evidence.py ...                                               [ 78%]
+tests\test_cap.py ............                                           [ 86%]
+tests\test_rounding.py ...............                                   [ 97%]
+tests\test_properties.py ....                                            [100%]
 
-============================= 143 passed in 1.28s =============================
+============================= 146 passed in 1.62s =============================
 
 ## 2) python -m coverage run --branch --source=commcalc -m pytest
 # exit code: 0
 ============================= test session starts =============================
 platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0
-Using --randomly-seed=3469926468
+Using --randomly-seed=1769750246
 rootdir: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2406
 configfile: pytest.ini
 testpaths: tests
 plugins: anyio-4.15.1, hypothesis-6.170.28, asyncio-1.5.0, cov-7.1.0, randomly-5.1.0, rerunfailures-16.7, xdist-3.8.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collected 143 items
+collected 146 items
 
 tests\test_discount.py .................                                 [ 11%]
-tests\test_allocation.py ..................                              [ 24%]
-tests\test_catalog.py ...                                                [ 26%]
-tests\test_engine_units.py .................................             [ 49%]
-tests\test_rounding.py ...............                                   [ 60%]
-tests\test_edge.py ..........................                            [ 78%]
-tests\test_tier_boundary.py ...............                              [ 88%]
-tests\test_cap.py ............                                           [ 97%]
-tests\test_properties.py ....                                            [100%]
+tests\test_properties.py ....                                            [ 14%]
+tests\test_cap.py ............                                           [ 22%]
+tests\test_tier_boundary.py ...............                              [ 32%]
+tests\test_edge.py ..........................                            [ 50%]
+tests\test_engine_units.py .................................             [ 73%]
+tests\test_catalog.py ...                                                [ 75%]
+tests\test_rounding.py ...............                                   [ 85%]
+tests\test_allocation.py ..................                              [ 97%]
+tests\test_evidence.py ...                                               [100%]
 
-============================= 143 passed in 1.56s =============================
+============================= 146 passed in 1.44s =============================
 ## 3) python -m coverage report -m --fail-under=95
 # exit code: 0
 Name                   Stmts   Miss Branch BrPart  Cover   Missing

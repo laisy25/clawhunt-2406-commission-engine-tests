@@ -128,6 +128,20 @@ from my_client_engine import compute_commission, compute_per_segment_rounded, al
 对应字段断言会跳过，金额断言与 4 条属性测试仍然全部有效。
 异常按 `CommissionError` 家族映射，适配层负责把客户引擎的入参异常转成同名异常。
 
+接入步骤（三步，30 分钟内）：
+
+1. 改 `tests/engine_under_test.py` 的 import，指向客户引擎的四个入口；
+2. 若客户引擎的阶梯配置字段名不同，在适配层把 `[{start_cents, rate_bp}]` 映射成它的写法（含 `effective_from`/版本号）；
+3. `SUT_MODULE=<客户引擎模块> python tools/coverage_gate.py` 复跑门禁（95%），报告落在 `coverage-html/` 与 `coverage.xml`。
+
+配置接口约定：阶梯为有序数组，每项 `{start_cents: int, rate_bp: int}`，第一步 `start_cents=0`；
+规则版本带生效期（`effective_from`），同一 `org_id` 同一时刻只取一个版本。
+桩就在 `tests/cases.py`（`T3` 与各组内联档位），没有单独的配置文件，避免与客户配置格式绑死。
+
+属性测试复现：生成策略写在各 `@st.composite` 与 `st.integers/st.lists` 参数里，测试清单的「生成策略」列同步列出；
+hypothesis 失败时会把最小反例写进 `.hypothesis/examples/`（已在 `.gitignore`），可用
+`python -m pytest --hypothesis-seed=<失败时的 seed>` 复现同一条反例。
+
 再往下接的三处数据来源，接入时替换即可，引擎与测试不用改：
 
 | 对接点 | 现在（本单） | 接入时 |

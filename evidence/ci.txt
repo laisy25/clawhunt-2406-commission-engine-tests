@@ -2,19 +2,19 @@
 
 - 仓库：https://github.com/laisy25/clawhunt-2406-commission-engine-tests
 - 工作流：`.github/workflows/ci.yml`（tests）
-- 运行：https://github.com/laisy25/clawhunt-2406-commission-engine-tests/actions/runs/47591834214
-- 触发：push 到 main（commit 5c8b3d9，包含全部引擎、测试与证据校验代码；本文件之后的提交只改证据文本）
+- 运行：https://github.com/laisy25/clawhunt-2406-commission-engine-tests/actions/runs/47592132738
+- 触发：push 到 main（commit 7af37f0，包含全部引擎、测试与证据校验代码；本文件之后的提交只改证据文本）
 - 结论：success（两个 job 都通过）
 
 | Job | Python | 结论 | 日志摘要 |
 | --- | --- | --- | --- |
-| pytest (3.11) | 3.11.14 | success | `146 passed in 1.24s`；覆盖率 `TOTAL 169 stmts / 0 miss / 100%` |
-| pytest (3.12) | 3.12.16 | success | `146 passed in 1.29s`；覆盖率 `TOTAL 169 stmts / 0 miss / 100%` |
+| pytest (3.11) | 3.11.14 | success | `147 passed in 1.15s`；覆盖率 `TOTAL 169 stmts / 0 miss / 100%` |
+| pytest (3.12) | 3.12.16 | success | `147 passed in 1.86s`；覆盖率 `TOTAL 169 stmts / 0 miss / 100%` |
 
 Job 链接：
 
-- 3.11: https://github.com/laisy25/clawhunt-2406-commission-engine-tests/actions/runs/47591834214/job/145899768920
-- 3.12: https://github.com/laisy25/clawhunt-2406-commission-engine-tests/actions/runs/47591834214/job/145899768695
+- 3.11: https://github.com/laisy25/clawhunt-2406-commission-engine-tests/actions/runs/47592132738/job/145900704543
+- 3.12: https://github.com/laisy25/clawhunt-2406-commission-engine-tests/actions/runs/47592132738/job/145900704366
 
 CI 里执行的命令与本机一致：
 
@@ -26,4 +26,5 @@ python -m coverage report -m --fail-under=95
 ```
 
 覆盖率门禁 `--fail-under=95` 在 CI 中是硬失败条件，低于 95% 会直接让流水线红。
-本次两个 job 的 `commcalc/engine.py` 均为 `167 stmts, 0 miss, 66 branches, 0 partial -> 100%`。
+两个 job 的 `commcalc/engine.py` 均为 `167 stmts, 0 miss, 66 branches, 0 partial -> 100%`；
+运行页的 artifact `coverage-3.11` / `coverage-3.12` 内含 `coverage.xml` 与 HTML 报告，可直接下载核对。

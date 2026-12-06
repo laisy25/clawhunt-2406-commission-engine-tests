@@ -1,0 +1,28 @@
+# GitHub Actions 运行记录
+
+- 仓库：https://github.com/laisy25/clawhunt-2406-commission-engine-tests
+- 工作流：`.github/workflows/ci.yml`（tests）
+- 运行：https://github.com/laisy25/clawhunt-2406-commission-engine-tests/actions/runs/47591638966
+- 触发：push 到 main（commit 56c1c7c，包含全部引擎与测试代码；本次提交之后的改动仅新增本证据文件）
+- 结论：success（两个 job 都通过）
+
+| Job | Python | 结论 | 日志摘要 |
+| --- | --- | --- | --- |
+| pytest (3.11) | 3.11.14 | success | `143 passed in 1.22s`；覆盖率 `TOTAL 169 stmts / 0 miss / 100%` |
+| pytest (3.12) | 3.12.16 | success | `143 passed in 1.49s`；覆盖率 `TOTAL 169 stmts / 0 miss / 100%` |
+
+Job 链接：
+
+- 3.11: https://github.com/laisy25/clawhunt-2406-commission-engine-tests/actions/runs/47591638966/job/145899157220
+- 3.12: https://github.com/laisy25/clawhunt-2406-commission-engine-tests/actions/runs/47591638966/job/145899156812
+
+CI 里执行的命令与本机一致：
+
+```bash
+python -m pip install -r requirements.txt
+python -m pytest
+python -m coverage run --branch --source=commcalc -m pytest
+python -m coverage report -m --fail-under=95
+```
+
+覆盖率门禁 `--fail-under=95` 在 CI 中是硬失败条件，低于 95% 会直接让流水线红。

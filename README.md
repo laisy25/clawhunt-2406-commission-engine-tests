@@ -19,7 +19,8 @@
 ## 目录结构
 
 ```
-commcalc/engine.py          被测引擎（167 行语句，行覆盖率 100%）
+commcalc/engine.py          参考实现（被测对象的默认绑定，167 行语句，行覆盖率 100%）
+tests/engine_under_test.py  被测引擎绑定：换客户引擎只改这一个文件
 tests/cases.py              用例矩阵：唯一事实来源
 tests/support.py            用例执行与断言（区分计算/分配/异常）
 tests/test_*.py             6 组边界用例 + 属性测试 + 底层单元测试 + 清单与证据一致性校验
@@ -47,7 +48,7 @@ python -m coverage report -m --fail-under=95
 python -m coverage html -d evidence/coverage/html
 ```
 
-本机实测（Python 3.14 / pytest 9.2.0 / hypothesis 6.170.28）：全部通过（147 项，0 失败），
+本机实测（Python 3.14 / pytest 9.2.0 / hypothesis 6.170.28）：全部通过（148 项，0 失败），
 原始输出见 `evidence/tests.txt`；覆盖率如下：
 
 ```
@@ -94,7 +95,32 @@ CI 在 Ubuntu + Python 3.11 / 3.12 上跑同一套命令，覆盖率低于 95% �
 
 ## 与主系统的对接点
 
-本单不依赖其他工单，按约定用桩先行；接入时只需要替换三处数据来源，引擎与测试不用改：
+本单不交付客户的提成引擎：验收要的是**测试集**，订单也写明「依赖：无（可先用接口桩或 mock）」。
+`commcalc/engine.py` 是按验收口径写的参考实现，作用只是给 79 条用例一个可执行对象；
+用例的期望值来自口径手算与独立复核（精确分数、分段、暴力累加），不来自这个实现，
+因此同一套用例对客户的引擎同样成立。
+
+换成客户现有引擎时只改 `tests/engine_under_test.py` 一个文件，其余用例与断言不动：
+
+```python
+# tests/engine_under_test.py
+from my_client_engine import compute_commission, compute_per_segment_rounded, allocate, allocate_equal
+```
+
+最小接口契约（四个函数）：
+
+| 函数 | 语义 | 用例依赖的返回字段 |
+| --- | --- | --- |
+| `compute_commission(gross_cents, *, tiers, discount_cents, deposit_cents, cap_cents)` | 算一笔提成 | `net_cents`、`exact_cents`、`rounded_cents`、`payable_cents`、`cap_applied`、`segments` |
+| `compute_per_segment_rounded(...)` | 逐段取整的对照口径 | 整数分（R04/R05/R10 用它证明差异） |
+| `allocate(total_cents, weights)` | 按权重分尾差 | 整数列表，长度等于权重个数 |
+| `allocate_equal(total_cents, people)` | 等分 | 整数列表，长度等于人数 |
+
+客户引擎若只暴露最终金额，适配层可把 `exact_cents`/`segments` 置为 `None`，
+对应字段断言会跳过，金额断言与 4 条属性测试仍然全部有效。
+异常按 `CommissionError` 家族映射，适配层负责把客户引擎的入参异常转成同名异常。
+
+再往下接的三处数据来源，接入时替换即可，引擎与测试不用改：
 
 | 对接点 | 现在（本单） | 接入时 |
 | --- | --- | --- |

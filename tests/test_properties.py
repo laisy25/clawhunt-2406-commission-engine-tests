@@ -12,7 +12,8 @@ from fractions import Fraction
 
 from hypothesis import HealthCheck, given, settings, strategies as st
 
-from commcalc.engine import BASIS_POINTS, allocate, brute_force_commission, compute_commission, half_up
+from commcalc.engine import BASIS_POINTS, brute_force_commission, half_up
+from tests.engine_under_test import allocate, compute_commission
 
 POSITIVE_AMOUNT = st.integers(min_value=0, max_value=1_000_000)
 WEIGHTS = st.lists(

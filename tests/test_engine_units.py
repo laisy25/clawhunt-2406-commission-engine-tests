@@ -157,3 +157,17 @@ def test_result_exposes_cap_flag() -> None:
     assert capped.payable_cents == 100
     uncapped = compute_commission(20_000, tiers=TIERS)
     assert uncapped.cap_applied is False
+
+
+def test_engine_under_test_exposes_swap_seam() -> None:
+    """换客户引擎时只改 tests/engine_under_test.py，四个入口必须齐全。"""
+
+    from tests import engine_under_test
+
+    for name in (
+        "compute_commission",
+        "compute_per_segment_rounded",
+        "allocate",
+        "allocate_equal",
+    ):
+        assert callable(getattr(engine_under_test, name)), f"适配层缺 {name}"

@@ -11,11 +11,13 @@ from commcalc.engine import (
     NegativeAmountError,
     Tier,
     TierOrderError,
+    normalize_tiers,
+)
+from tests.engine_under_test import (
     allocate,
     allocate_equal,
     compute_commission,
     compute_per_segment_rounded,
-    normalize_tiers,
 )
 
 ERRORS: dict[str, type[BaseException]] = {

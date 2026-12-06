@@ -304,6 +304,7 @@ DISCOUNT_CASES: list[dict[str, Any]] = [
     _case("D12", "折扣 5001 后净额差 1 分到档位（9999）", {"gross_cents": 15_000, "tiers": T3, "discount_cents": 5001}, net_cents=9999, exact=[9999, 20], payable_cents=500),
     _case("D13", "净额只剩 1 分：取整为 0", {"gross_cents": 100_000, "tiers": T3, "discount_cents": 99_999}, net_cents=1, payable_cents=0),
     _case("D14", "折扣与押金之和恰好等于回款", {"gross_cents": 10_000, "tiers": T3, "discount_cents": 4000, "deposit_cents": 6000}, net_cents=0, payable_cents=0),
+    _case("D15", "折扣金额本身恰好等于档位上限（折扣 10000 = 第一档上限），净额 15000", {"gross_cents": 25_000, "tiers": T3, "discount_cents": 10_000}, net_cents=15_000, exact=[900, 1], payable_cents=900, segments=[(10_000, 500), (5_000, 800)]),
 ]
 
 # ---------------------------------------------------------------------------

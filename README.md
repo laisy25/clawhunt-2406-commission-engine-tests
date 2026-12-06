@@ -10,7 +10,7 @@
 | 交付物 | 位置 | 说明 |
 | --- | --- | --- |
 | 引擎代码 | `commcalc/engine.py` | 累进阶梯、末尾一次取整、封顶、折扣/押金、尾差分配 |
-| 参数化用例 | `tests/test_tier_boundary.py` 等 6 个模块 | 78 条，逐条带用例编号 |
+| 参数化用例 | `tests/test_tier_boundary.py` 等 6 个模块 | 79 条，逐条带用例编号 |
 | 属性测试 | `tests/test_properties.py` | 4 条（守恒/确定性/单调性/暴力一致） |
 | 测试清单 | `docs/test-catalog.md` | 每条用例的输入与期望输出 |
 | 覆盖率报告 | `evidence/coverage/` | `coverage.txt`、`index.html`、`coverage-table.png` |
@@ -38,7 +38,7 @@ CI 记录链接缺失，都会让测试直接失败。
 ```bash
 python -m pip install -r requirements.txt
 
-# 全部用例（78 条参数化 + 4 条属性测试 + 单元/清单校验）
+# 全部用例（79 条参数化 + 4 条属性测试 + 单元/清单/证据校验）
 python -m pytest
 
 # 覆盖率（引擎模块行覆盖率 ≥95% 才通过）
@@ -47,7 +47,7 @@ python -m coverage report -m --fail-under=95
 python -m coverage html -d evidence/coverage/html
 ```
 
-本机实测（Python 3.14 / pytest 9.2.0 / hypothesis 6.170.28）：全部通过（146 项，0 失败），
+本机实测（Python 3.14 / pytest 9.2.0 / hypothesis 6.170.28）：全部通过（147 项，0 失败），
 原始输出见 `evidence/tests.txt`；覆盖率如下：
 
 ```

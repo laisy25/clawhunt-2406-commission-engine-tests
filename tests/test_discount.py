@@ -17,7 +17,7 @@ def test_discount_and_deposit(case: dict) -> None:
 
 
 def test_discount_case_count_matches_matrix() -> None:
-    assert len(DISCOUNT_CASES) == len({case["id"] for case in DISCOUNT_CASES}) == 14
+    assert len(DISCOUNT_CASES) == len({case["id"] for case in DISCOUNT_CASES}) == 15
 
 
 def test_deposit_is_never_commissionable() -> None:
